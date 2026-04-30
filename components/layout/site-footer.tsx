@@ -103,7 +103,15 @@ export function SiteFooter({ settings }: SiteFooterProps) {
             © {new Date().getFullYear()} {siteConfig.name}. Todos os direitos
             reservados.
           </p>
-          <p>Corte, barba e presença com hora marcada.</p>
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+            <p>Corte, barba e presença com hora marcada.</p>
+            <Link
+              className="text-muted-foreground/70 transition hover:text-primary"
+              href="/admin/login"
+            >
+              Acesso administrativo
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
