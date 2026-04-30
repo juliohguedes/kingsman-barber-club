@@ -1,0 +1,134 @@
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-copper: var(--copper);
+  --color-copper-soft: var(--copper-soft);
+  --color-copper-deep: var(--copper-deep);
+  --color-ivory: var(--ivory);
+  --color-graphite: var(--graphite);
+  --color-steel: var(--steel);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) * 0.75);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.2);
+  --radius-2xl: calc(var(--radius) * 1.5);
+  --radius-3xl: calc(var(--radius) * 1.8);
+  --radius-4xl: calc(var(--radius) * 2);
+}
+
+:root,
+.dark {
+  color-scheme: dark;
+  --background: #070706;
+  --foreground: #f6eee4;
+  --card: #10110f;
+  --card-foreground: #f6eee4;
+  --popover: #10110f;
+  --popover-foreground: #f6eee4;
+  --primary: #c47a45;
+  --primary-foreground: #130d09;
+  --secondary: #171816;
+  --secondary-foreground: #f2e5d4;
+  --muted: #1b1c19;
+  --muted-foreground: #ada79f;
+  --accent: #1f241f;
+  --accent-foreground: #dde6da;
+  --destructive: #e65c4f;
+  --border: color-mix(in srgb, #c47a45 22%, transparent);
+  --input: color-mix(in srgb, #f6eee4 14%, transparent);
+  --ring: color-mix(in srgb, #d89155 58%, transparent);
+  --copper: #c47a45;
+  --copper-soft: #e4aa74;
+  --copper-deep: #7f4528;
+  --ivory: #f6eee4;
+  --graphite: #171816;
+  --steel: #a8b1aa;
+  --radius: 0.5rem;
+  --chart-1: #c47a45;
+  --chart-2: #e4aa74;
+  --chart-3: #a8b1aa;
+  --chart-4: #252824;
+  --chart-5: #f6eee4;
+  --sidebar: #0d0c0b;
+  --sidebar-foreground: #f6eee4;
+  --sidebar-primary: #c47a45;
+  --sidebar-primary-foreground: #130d09;
+  --sidebar-accent: #1f241f;
+  --sidebar-accent-foreground: #dde6da;
+  --sidebar-border: color-mix(in srgb, #c47a45 18%, transparent);
+  --sidebar-ring: color-mix(in srgb, #d89155 58%, transparent);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply bg-background font-sans;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply min-h-svh bg-background text-foreground antialiased;
+    text-rendering: geometricPrecision;
+  }
+
+  body::before {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+    background-size: 48px 48px;
+    content: "";
+    opacity: 0.25;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 78%, transparent);
+    color: var(--primary-foreground);
+  }
+}
+
+@media (max-width: 640px) {
+  body::before {
+    opacity: 0.16;
+  }
+}
